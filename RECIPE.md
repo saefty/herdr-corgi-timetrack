@@ -102,6 +102,30 @@ edits the person makes in that workbook are read back and kept.
 - Re-exec the daemon when `track.py` changes, or edits keep running the old code until it is restarted.
 - macOS only for sampling: on Linux idle time and the frontmost app are unknown, so only agents count.
 
+## Behavior to preserve
+
+These must still work after any change. The person's timesheet depends on them, and other mods read the files and
+keys below (PROVIDERS.md has the details).
+
+- The chip shows today's net time as `h:mm` and turns green while tracking.
+- A sample counts only when the person isn't idle and a work app is in front, Herdr is in front in a context that
+  counts, or an agent in a context that counts is working.
+- Without a `goto.context` hook every context counts, and with one `timetrack.contexts` `{count, ignore}` decides.
+- Pause, Resume, Not work and Edit keep their meaning, and an empty field in Edit goes back to the tracked value.
+- The workbook is never rewritten while it is open, and a write goes to a temp file that is then renamed.
+- An edit the person made in the workbook is read back before every rewrite and kept, seconds included.
+- A day row for a day without tracking is kept in the workbook.
+- The workbook keeps its sheets and column names, in English or German by `sheet_language`.
+- `timetrack-data/` keeps its files and fields: `segments-YYYY-MM.jsonl`, `overrides.json` and `status.json` with
+  `at`, `state`, `net` and `week`.
+- `track.py --facts <json>` keeps its input shape and starts the tracker, so a mod that draws its own chip still
+  works.
+- Facts older than 90 s mean Herdr isn't running, and a `status.json` older than 180 s means the tracker isn't
+  running.
+- One tracker runs per data folder, and `herdr-app check` never starts it.
+- The popup still opens with `openOverlay({mod: "timetrack", kind: "popup"})` and `mod.open {name: "timetrack"}`.
+- Nothing leaves the machine.
+
 **Done when:** `herdr-app check mods/timetrack` passes; `python3 mods/timetrack/track.py --selftest` prints
 "all ok"; a layout with `{ "mod": "timetrack", "props": { "part": "bar" } }` shows "● h:mm" in green within
 10 s of typing in Herdr, and `timetrack-data/status.json` updates every 30 s; after 2 idle minutes and a
