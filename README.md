@@ -1,10 +1,6 @@
 # Corgi · Time tracker for Herdr
 
-<h3 align="center">Your work hours, counted for you. A chip in Herdr shows today's time while you work, and every day lands in an Excel timesheet you can still edit.</h3>
-
-<p align="center"><img src="preview.png" width="70%" alt="The time tracker's popup with today's timeline" /></p>
-
-<p align="center"><sub>Every picture shows invented projects and times: the real app in a test window, and the workbook made from that data.</sub></p>
+<p align="center"><img src="docs/screenshots/hero.webp" width="100%" alt="Corgi Time tracker: the popup with today's timeline in a Herdr window, in front of the November sheet of the timesheet workbook" /></p>
 
 <p align="center"><sub>✓&nbsp;Free,&nbsp;MIT &nbsp;·&nbsp; ✓&nbsp;Runs&nbsp;locally &nbsp;·&nbsp; ✓&nbsp;herdr-app&nbsp;0.1.16+</sub></p>
 
@@ -15,7 +11,37 @@ keyboard and working: in Herdr, in a work app, or while your agents run. Click i
 your week against its target, and buttons to pause, correct or open the timesheet. Every day lands in an
 Excel workbook, one sheet per month, and changes you make in that workbook are kept.
 
-## Use cases
+Every picture on this page shows invented projects and times: the real app in a test window, and the workbook made
+from that data.
+
+## The tour
+
+### Today at a glance
+
+**How long have I worked today?** The chip next to your tabs says it ("● 2:24"), green while it counts. Click it
+for the day.
+
+![The popup in a Herdr window: 2:24 today, Tracking, a timeline from 08:00 to 18:00 with two segments, Start 07:30 corrected, End 10:07, Breaks 0:13, This week 10:49 of 40 h, and the buttons Pause, Not work, Edit and Open Excel](docs/screenshots/popup.webp)
+
+- The timeline shows today's segments; under it start, end, breaks and net, and the week against your target.
+- Started before you opened the laptop? Edit sets Start to 07:30, marked with ✎. "Use tracked times" drops the
+  correction.
+- Pause stops counting for the rest of the day. Not work drops the running segment and pauses until Resume.
+
+### The timesheet
+
+**Where do the hours end up?** In an Excel workbook, one row per day and a sheet per month, written while you work.
+
+![The month sheet of the workbook: one row per weekday in November with date, weekday, start, end, breaks, net work, segments, the projects and a note; the corrected start 07:45 on 2026-11-17 is in italics](docs/screenshots/workbook.webp)
+
+- Projects are the Herdr spaces you worked in. A Weeks sheet sums each week against your target hours.
+- Change Start, End, Breaks or Note in Excel and the tracker reads it back and keeps it, shown in italics. Clear a
+  cell to go back to the tracked value.
+- It never writes the workbook while it is open, and nothing leaves your machine.
+
+## More
+
+### Use cases
 
 - **The monthly timesheet.** Open the workbook: one row per day with start, end, breaks, net work and the
   Herdr spaces you worked in. A Weeks sheet sums each week against your target hours.
@@ -30,9 +56,8 @@ Excel workbook, one sheet per month, and changes you make in that workbook are k
 - **Work and private projects in one Herdr.** With a small mod of your own that sorts your spaces into setups,
   only the setups you name count.
 
-![The popup](docs/screenshots/popup.png)
 
-## Features
+### Features
 
 - Samples every 30 s: macOS idle time (`ioreg`) and the frontmost app (`lsappinfo`). It needs no
   accessibility or screen recording permission.
@@ -54,9 +79,6 @@ Excel workbook, one sheet per month, and changes you make in that workbook are k
 - One background process, which keeps sampling when Herdr quits (then only work apps count). It restarts
   itself when `track.py` changes.
 
-![The workbook](docs/screenshots/workbook.png)
-
-![With `window_title`, the window is named after the tracked project: here the system's title of the window, printed in its own terminal](docs/screenshots/window-title.png)
 
 ## Works with
 
