@@ -14,23 +14,24 @@ Excel workbook, one sheet per month, and changes you make in that workbook are k
 Every picture on this page shows invented projects and times: the real app in a test window, and the workbook made
 from that data.
 
-## The tour
+## What it does
 
-### Today at a glance
+### Today's hours
 
 **How long have I worked today?** The chip next to your tabs says it ("● 2:24"), green while it counts. Click it
-for the day.
+to see the day.
 
 ![The popup in a Herdr window: 2:24 today, Tracking, a timeline from 08:00 to 18:00 with two segments, Start 07:30 corrected, End 10:07, Breaks 0:13, This week 10:49 of 40 h, and the buttons Pause, Not work, Edit and Open Excel](docs/screenshots/popup.webp)
 
 - The timeline shows today's segments; under it start, end, breaks and net, and the week against your target.
-- Started before you opened the laptop? Edit sets Start to 07:30, marked with ✎. "Use tracked times" drops the
+- If you started before you opened the laptop, correct Start with Edit; the picture shows 07:30, marked with ✎. "Use tracked times" drops the
   correction.
 - Pause stops counting for the rest of the day. Not work drops the running segment and pauses until Resume.
 
 ### The timesheet
 
-**Where do the hours end up?** In an Excel workbook, one row per day and a sheet per month, written while you work.
+**Where do the hours end up?** They go into an Excel workbook, one row per day and a sheet per month, written while
+you work.
 
 ![The month sheet of the workbook: one row per weekday in November with date, weekday, start, end, breaks, net work, segments, the projects and a note; the corrected start 07:45 on 2026-11-17 is in italics](docs/screenshots/workbook.webp)
 
@@ -39,7 +40,7 @@ for the day.
   cell to go back to the tracked value.
 - It never writes the workbook while it is open, and nothing leaves your machine.
 
-## More
+## Details
 
 ### Use cases
 
@@ -61,7 +62,8 @@ for the day.
 
 - Samples every 30 s: macOS idle time (`ioreg`) and the frontmost app (`lsappinfo`). It needs no
   accessibility or screen recording permission.
-- Work is: you are not idle, and a work app is frontmost, or Herdr is frontmost, or an agent is working.
+- A sample counts as work when you are not idle and a work app is frontmost, Herdr is frontmost, or an agent is
+  working.
   With such a mod, Herdr and agents count only in the setups you choose.
 - The chip goes into a bar as a block, or floats over any layout.
 - Optional: the Herdr window's title names the project being tracked, for window switchers and other time
@@ -75,7 +77,7 @@ for the day.
   the tracked value. Rows you add for days without tracking stay.
 - It never writes the workbook while it is open (`lsof`, or Excel's lock file while Excel runs) and retries
   after you close it. The file `timetrack-data/xlsx.hold` stops all writes.
-- Data stays on your machine: one JSON line per segment, a file per month, kept for 24 months. No network.
+- Data stays on your machine: one JSON line per segment, a file per month, kept for 24 months. It makes no network calls.
 - One background process, which keeps sampling when Herdr quits (then only work apps count). It restarts
   itself when `track.py` changes.
 
@@ -88,7 +90,7 @@ are separate mods; each works alone.
 
 - A small mod of your own that sorts your spaces into setups (work, personal) for Go to and the chat bar can
   also tell the tracker which setups count.
-- PR review has no link to it. Time you spend reviewing in Herdr counts like any other Herdr time.
+- PR review does not talk to the tracker. Time you spend reviewing in Herdr counts like any other Herdr time.
 
 ## Requirements
 
@@ -173,9 +175,9 @@ Without touching code:
 - **Hours, apps and the workbook:** every key in the Settings table, in `timetrack.config.json`. Updates keep it.
 - **Where the chip sits:** in a bar beside your tabs, or floating in any corner (`edge`, `align`).
 - **Single days:** Edit in the popup, or the Start, End, Breaks and Note cells in the workbook.
-- **Only work counts:** a small mod of your own that sorts spaces into setups tells it which ones count.
+- **Count only work setups:** a small mod of your own that sorts spaces into setups tells it which ones count.
 
-Changed the code itself? Your edits survive `corgi update`: Corgi merges your version, the old release and the new
+If you change the code itself, `corgi update` keeps your edits: Corgi merges your version, the old release and the new
 one. `corgi diff timetrack` shows what you changed, and `corgi resolve timetrack` helps when an update and your edit
 touch the same lines.
 

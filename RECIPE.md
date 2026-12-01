@@ -1,6 +1,6 @@
 # Corgi · Time tracker
 
-Your work hours, counted for you. A chip in Herdr shows today's time while you work, and every day lands in an Excel timesheet you can still edit.
+A chip in Herdr counts your work hours and shows today's time while you work. Every day goes into an Excel timesheet you can still edit.
 
 A small chip in the Herdr window ("● 4:11") shows today's work time. It counts by itself while the person is
 at the keyboard and working: in Herdr, in a work app, or while an agent runs. Clicking it opens a popup with
